@@ -161,7 +161,7 @@
     'K6-ink': 'Style: cards played into this combo don\'t trigger their combo enter.',
     'K6-death': 'Combo enter: put a card from your discard pile into your opponent\'s combo.',
     'K7-umbra': 'Combo enter: draw 2.',
-    'K7-ink': 'Combo enter: flip all your other combo cards. If any flipped, put your top 2 deck cards face down into your combo.',
+    'K7-ink': 'Combo enter: turn over all your other combo cards (up↔down). If any turned, put your top 2 deck cards face down in combo.',
     'K7-death': 'Combo enter: if your combo has 2+ face-down cards, turn one face up.',
     'K8-umbra': 'Style: cards in this combo can\'t be flipped.',
     'K8-ink': 'Style: whenever a card is played into this combo, its owner discards their top deck card.',

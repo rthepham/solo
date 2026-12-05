@@ -198,7 +198,7 @@ Sources: `Rulebook.txt` and `Solo the Card game.xlsx` (8 sheets: Characters Mono
 - Black 6 Ink Uppercut — Style: cards that enter the combo this card is in don't trigger their combo-enter abilities.
 - Black 6 Death Uppercut — Combo enter: put a card from your discard pile into your opponent's combo. [UNCLEAR] Name is blank in the sheet; "Death" assumed.
 - Black 7 Umbra Snap — Combo enter: draw 2 cards.
-- Black 7 Ink Snap — Combo enter: flip every other card in your combo face down; if at least one was flipped, put the top 2 cards of your deck face down into your combo.
+- Black 7 Ink Snap — Combo enter: turn over every other card in your combo (face up → face down, face down → face up; see rulings.md); if at least one turned over, put the top 2 cards of your deck face down into your combo.
 - Black 7 Death Snap — Combo enter: if you have at least 2 face-down cards in your combo, turn one of them face up. [UNCLEAR] Name is blank in the sheet; "Death" assumed.
 - Black 8 Umbra Roundhouse — Style: cards in the combo this card is in can't be flipped.
 - Black 8 Ink Roundhouse — Style: whenever a card is played into the combo this card is in, that combo's owner discards the top card of their deck face up.

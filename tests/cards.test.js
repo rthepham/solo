@@ -581,6 +581,14 @@
     const s = play(setup({ p: [{ hand: ['K7-ink'], combo: ['K5-umbra', 'K5-ink'] }] }), 0, 'K7-ink');
     eq(s.players[0].combo.map(c => c.faceDown), [true, true, false, true, true]);
   });
+  card('K7-ink', 'Ruling: face-down cards in the combo turn face up', () => {
+    const s = play(setup({ p: [{ hand: ['K7-ink'], combo: ['K5-umbra', D('R1-flame'), 'K5-ink'] }] }), 0, 'K7-ink');
+    eq(s.players[0].combo.map(c => c.faceDown), [true, false, true, false, true, true]);
+  });
+  card('K7-ink', 'Ruling: only face-down cards still counts as turning over (top 2 go in)', () => {
+    const s = play(setup({ p: [{ char: 'C-noct', hand: ['K7-ink'], combo: [D('R1-flame'), D('K5-ink')] }] }), 0, 'K7-ink');
+    eq(s.players[0].combo.map(c => c.faceDown), [false, false, false, true, true]);
+  });
   card('K7-death', 'Combo enter: with 2+ face-down cards, turn one face up', () => {
     const s = play(setup({ p: [{ char: 'C-noct', hand: ['K7-death'], combo: [D('R1-flame'), D('K5-ink')] }] }), 0, 'K7-death', [pick('K5-ink')]);
     eq(s.players[0].combo.map(c => c.faceDown), [true, false, false]);

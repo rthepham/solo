@@ -518,9 +518,12 @@
   E['K6-death'] = { onEnter: plantFromDiscard };
   E['K7-umbra'] = { onEnter(s, c, p) { H.draw(s, p, 2); } };
   E['K7-ink'] = { onEnter(s, c, p) {
+    // Owner ruling: every other card turns over. Face-up cards go face down (their "when flipped" triggers);
+    // face-down cards come back face up (no trigger). Each card's side is decided before any of them turn.
     let any = false;
-    for (const x of faceUp(P(s, p).combo)) if (x !== c && H.flip(s, x, p)) any = true;
-    if (!any) H.log(s, 'no other card was flipped, so nothing goes into the combo.');
+    const others = P(s, p).combo.filter(x => x !== c).map(x => [x, x.faceDown]);
+    for (const [x, wasDown] of others) if (wasDown ? H.unflip(s, x) : H.flip(s, x, p)) any = true;
+    if (!any) H.log(s, 'no other card was turned over, so nothing goes into the combo.');
     if (any) for (let i = 0; i < 2 && P(s, p).deck.length; i++) H.putIntoCombo(s, P(s, p).deck[0], p, true);
   } };
   E['K7-death'] = { onEnter(s, c, p) {
