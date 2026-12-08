@@ -27,11 +27,26 @@ function cardScore(s, chooser, uid) {
   return theirs ? v : -v;
 }
 
+const SABOTAGE = ['K2-ink', 'K6-ink', 'K8-ink'];
+
 function answer(s, attempt) {
   const p = s.pending.player, req = s.pending.request;
   if (/^Reset:/.test(req.prompt)) return [];
   if (/^Mulligan/.test(req.prompt)) return false;
-  if (req.kind === 'number') return req.max;                 // "spend any amount" etc.: spend it all
+  if (req.kind === 'number') return req.max;
+  // Planting a card in the opponent's combo: sabotage cards first, then a color the
+  // opponent's character doesn't use (it blocks their next play), then the lowest number.
+  if (/into your opponent's combo$/.test(req.prompt) && req.kind === 'one' && !attempt) {
+    const oppColor = Solo.DATA[s.players[1 - p].character].color;
+    const plantScore = o => {
+      const c = H.findUid(s, o.value);
+      if (!c) return -999;
+      const d = Solo.def(c);
+      const colors = [d.color].concat(d.alsoColors || []);
+      return (SABOTAGE.includes(c.id) ? 100 : 0) + (colors.includes(oppColor) ? 0 : 50) - d.number;
+    };
+    return req.options.filter(o => typeof o.value === 'number').sort((a, b) => plantScore(b) - plantScore(a))[0].value;
+  }                 // "spend any amount" etc.: spend it all
   const cardOpts = req.options.filter(o => typeof o.value === 'number');
   if (req.kind === 'one') {
     if (req.options.some(o => o.value === true)) return attempt ? false : true;   // yes/no: say yes

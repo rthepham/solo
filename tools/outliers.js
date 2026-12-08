@@ -1,6 +1,8 @@
 // Smart bot vs smart bot checks for one group. Doesn't change the game.
 // Usage (from the repo root):  node tools/outliers.js <group> [pairs] [rollouts] [seed]
 //   group = a character id (e.g. C-leo): its one-color deck vs a random other character's
+//   group = blocker:<character>: the Black blocker deck vs a random non-Black character's deck
+//   group = black:<character>: a random Black deck vs a random non-Black character's deck (comparison)
 //   group = lifefinisher: a Green deck with 2 Life Finishers vs the same deck with them swapped out (same character)
 // Each pairing is played twice with seats swapped. Reports the group's win rate (draws count half).
 'use strict';
@@ -10,6 +12,10 @@ seedBots(SEED + GROUP);
 const smart = lookahead(ROLL);
 const chars = Solo.CHARACTERS.map(c => c.id);
 const greens = Solo.NUMBERS.filter(c => c.color === 'Green' && c.id !== 'G9-life').map(c => c.id);
+// Black blocker build: 4 planters, 3 sabotage cards, Ink Jab, cheap Black filler (20 cards x2).
+const BLOCKER = ['K2-umbra', 'K3-ink', 'K4-death', 'K6-death', 'K2-ink', 'K6-ink', 'K8-ink', 'K1-ink',
+  'K1-umbra', 'K1-death', 'K2-death', 'K3-umbra', 'K3-death', 'K4-umbra', 'K4-ink', 'K7-umbra', 'K7-ink',
+  'K8-umbra', 'K8-death', 'K9-umbra'];
 let score = 0, games = 0;
 const t0 = Date.now();
 for (let g = 0; g < PAIRS; g++) {
@@ -22,6 +28,12 @@ for (let g = 0; g < PAIRS; g++) {
     const spare = greens.filter(id => !base.includes(id));
     const without = base.slice(0, 38).concat(spare.length ? [spare[0], spare[0]] : base.slice(38, 40));
     decks = [with2, without.length === 40 ? without : base.slice(0, 40)];
+  } else if (/^(blocker|black):/.test(GROUP)) {
+    const ch = GROUP.split(':')[1];
+    let other; do other = pickRand(chars); while (Solo.DATA[other].color === 'Black');
+    pair = [ch, other];
+    decks = [GROUP.startsWith('blocker') ? BLOCKER.concat(BLOCKER) : Solo.buildDeck(`${SEED}-${g}-0`, ch, 'mono'),
+             Solo.buildDeck(`${SEED}-${g}-1`, other, 'mono')];
   } else {
     let other; do other = pickRand(chars); while (other === GROUP);
     pair = [GROUP, other];
