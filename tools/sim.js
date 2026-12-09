@@ -6,6 +6,7 @@
 // Reports win rates per character and per card ("win rate when in deck").
 'use strict';
 const { Solo, pickRand, seedBots, playGame } = require('./bots.js');
+const fs_ = require('fs');
 
 const GAMES = +process.argv[2] || 2000;
 const SEED = process.argv[3] || 'sim';
@@ -52,3 +53,6 @@ const line = ([id, d, st]) => console.log(`  ${name(id).padEnd(30)} ${(d >= 0 ? 
 rel.slice(0, 12).forEach(line);
 console.log('  ...');
 rel.slice(-12).forEach(line);
+
+// Optional: save every card's relative score for deck building (SIM_JSON=path).
+if (process.env.SIM_JSON) fs_.writeFileSync(process.env.SIM_JSON, JSON.stringify(Object.fromEntries(rel.map(([id, d, st]) => [id, { delta: d, games: st.games }])), null, 1));
